@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramavath Ajith Naik – AI &amp; Web Developer Portfolio</title>
+<meta name="description" content="B.Tech Artificial Intelligence student building RAG systems, LLM routing and Flask/FastAPI web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2440;--muted:#515b78;--paper:#eef1f7;--grid:#d9dfee;--card:#fff;--accent:#4b3bd1;--accent-soft:#e3e0fb;--mint:#c6efdc;--line:#c9d0e4;
+--head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);line-height:1.65;font-size:17px;background-color:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+h3{font-size:21px;margin-bottom:6px}
+section{padding:72px 0}
+p{max-width:68ch}
+header{position:sticky;top:0;z-index:10;background:rgba(238,241,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;max-width:1040px;margin:0 auto;gap:16px;flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;padding:0;display:flex;gap:20px;flex-wrap:wrap}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--accent)}
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:800}
+.role{font-family:var(--head);font-size:clamp(20px,2.6vw,26px);color:var(--accent);font-weight:700;margin:14px 0 18px}
+.lead{color:var(--muted);margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.demo{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.demo-top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--accent-soft);font-weight:600;font-size:15px;gap:8px;flex-wrap:wrap}
+.demo-body{padding:16px}
+.demo label{display:block;font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip:hover{border-color:var(--accent)}
+.answer{min-height:110px;border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.src{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.src mark{background:var(--mint);color:var(--ink);padding:2px 4px;border-radius:4px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.facts{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.facts dt{font-weight:600;font-size:14px;color:var(--muted)}
+.facts dd{margin:0 0 14px}
+.facts dd:last-child{margin:0}
+.skills{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.skill-row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.skill-row:last-child{border-bottom:0}
+.skill-row b{font-family:var(--head);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:14px;background:var(--accent-soft);padding:3px 11px;border-radius:6px}
+.tag.learn{background:var(--mint)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card.feat{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--accent)}
+.card ul{padding-left:18px;color:var(--muted);font-size:15.5px}
+.card li{margin-bottom:6px}
+.card .tags{margin-top:auto}
+.timeline{border-left:3px solid var(--ink);margin-left:8px;padding-left:28px;display:grid;gap:28px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-38px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--paper)}
+.org{color:var(--accent);font-weight:600;margin-bottom:8px}
+.job ul{padding-left:18px;color:var(--muted)}
+.job li{margin-bottom:4px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:24px;max-width:640px}
+.contact{background:var(--ink);color:#fff;border-radius:20px;padding:48px 32px}
+.contact h2{color:#fff;margin-bottom:12px}
+.contact p{color:#cfd5ea;margin-bottom:24px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn:hover{background:#fff;color:var(--ink)}
+.contact .btn.primary{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media (max-width:860px){.hero-grid,.about-grid,.projects{grid-template-columns:1fr}.skill-row{grid-template-columns:1fr;gap:8px}section{padding:52px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top">R. Ajith Naik</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ramavath Ajith Naik</h1>
+      <p class="role">AI &amp; Web Developer</p>
+      <p class="lead">I build RAG pipelines, LLM routing systems and AI-powered web apps with Python, Flask, FastAPI and LangChain. Looking for AI Engineer and web developer roles.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="demo" aria-labelledby="demo-title">
+      <div class="demo-top"><span id="demo-title">Ask my resume</span><span>Interactive demo</span></div>
+      <div class="demo-body">
+        <label id="q-label">Pick a question</label>
+        <div class="chips" role="group" aria-labelledby="q-label" id="questions"></div>
+        <div class="answer" id="answer" aria-live="polite"></div>
+        <p class="src" id="source"></p>
+        <p class="note">A small demo with written answers. It shows the idea behind my RAG project: find the right passage, then answer from it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>About me</h2>
+      <p>I’m a final-year B.Tech student in Artificial Intelligence who enjoys turning models into things people can actually use. I work across generative AI, NLP and machine learning, and I build the web layer around them with Flask and FastAPI.</p>
+      <p style="margin-top:14px">I’ve built a RAG document assistant, an LLM routing system and an automated crime-intelligence dashboard, and I care about measuring results: retrieval quality, latency and accuracy. I’ve also built responsive websites with HTML, CSS and JavaScript.</p>
+    </div>
+    <dl class="facts">
+      <dt>Studying</dt><dd>B.Tech in Artificial Intelligence</dd>
+      <dt>Graduating</dt><dd>2027</dd>
+      <dt>Looking for</dt><dd>AI Engineer / Web Developer roles</dd>
+      <dt>Now</dt><dd>Machine Learning Intern, Yuva Intern</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-row"><b>Languages</b><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div></div>
+      <div class="skill-row"><b>Web</b><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Flask</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">Responsive Design</span></div></div>
+      <div class="skill-row"><b>Generative AI</b><div class="tags"><span class="tag">LLMs</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">Hugging Face Transformers</span></div></div>
+      <div class="skill-row"><b>AI &amp; ML</b><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow (Keras)</span><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">NLP</span><span class="tag">NER</span><span class="tag">Deep Learning</span></div></div>
+      <div class="skill-row"><b>Databases</b><div class="tags"><span class="tag">MySQL</span><span class="tag">Supabase</span><span class="tag">Redis</span><span class="tag">ChromaDB</span></div></div>
+      <div class="skill-row"><b>Tools</b><div class="tags"><span class="tag">Git &amp; GitHub</span><span class="tag">VS Code</span><span class="tag">Jupyter</span><span class="tag">Google Colab</span><span class="tag">n8n</span><span class="tag">Excel</span></div></div>
+      <div class="skill-row"><b>Currently learning</b><div class="tags"><span class="tag learn">React.js</span><span class="tag learn">Node.js</span><span class="tag learn">Bootstrap</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="card feat">
+        <h3>AI Document Assistant (RAG Copilot)</h3>
+        <ul>
+          <li>Flask app that answers questions from uploaded PDFs.</li>
+          <li>Indexed 52 contracts (4,033 chunks) with LangChain, MiniLM embeddings and ChromaDB.</li>
+          <li>80% Hit Rate@5 and 84% answer accuracy over 50 test queries.</li>
+        </ul>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">Flask</span></div>
+        <a href="#" aria-label="View AI Document Assistant on GitHub">View on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>IntelliRoute – LLM Routing</h3>
+        <ul>
+          <li>Routes prompts between Qwen 2.5 (1.5B) and Llama 3.2 (1B) using LiteLLM, Ollama and FastAPI.</li>
+          <li>100% success with rule-based routing and 96.67% with ML-based routing over 30 prompts.</li>
+        </ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">LiteLLM</span><span class="tag">Ollama</span></div>
+        <a href="#" aria-label="View IntelliRoute on GitHub">View on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>AI Crime Intelligence Agent</h3>
+        <ul>
+          <li>Scrapes crime news with n8n workflows and extracts type, location, date and severity using NER.</li>
+          <li>Flask dashboard for trends plus email alerts by location and category.</li>
+        </ul>
+        <div class="tags"><span class="tag">Flask</span><span class="tag">n8n</span><span class="tag">NLP</span></div>
+        <a href="#" aria-label="View Crime Intelligence Agent on GitHub">View on GitHub</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Internship experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <h3>Machine Learning Intern</h3>
+        <p class="org">Yuva Intern – AI Pioneers Internship (virtual) · Dec 2026 – Present</p>
+        <ul>
+          <li>Working on hands-on ML projects with Python, Pandas, NumPy and Scikit-learn.</li>
+          <li>Cleaning data, creating features and training regression and classification models evaluated with accuracy, precision, recall and F1-score.</li>
+          <li>Visualizing results with Matplotlib and Seaborn and presenting findings in mentor reviews.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Web Development Intern</h3>
+        <p class="org">ApexPlanet Software Pvt. Ltd. (virtual) · Jun 2026 – Jul 2026</p>
+        <ul>
+          <li>Built responsive, mobile-friendly websites with HTML, CSS and JavaScript.</li>
+          <li>Worked on front-end and back-end tasks in real-time projects, testing and debugging pages to improve usability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="box">
+      <h3>B.Tech in Artificial Intelligence</h3>
+      <p>Vignan’s Institute of Information Technology, Andhra Pradesh<br>Graduating May 2027</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let’s work together</h2>
+      <p>I’m open to AI engineering and web development roles where I can build useful, reliable products. Send me a message or take a look at my code.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:23L31A4399@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/YOUR-USERNAME">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/YOUR-USERNAME">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Ramavath Ajith Naik</div></footer>
+
+<script>
+const questions=[
+{q:"What AI projects has he built?",
+ a:"Three: a RAG document assistant over 52 PDF contracts, an LLM routing system using Qwen 2.5 and Llama 3.2, and a crime-intelligence agent that uses n8n, NER and a Flask dashboard.",
+ s:"<mark>AI Document Assistant</mark> … <mark>IntelliRoute</mark> … <mark>AI Crime Intelligence Agent</mark>"},
+{q:"What web experience does he have?",
+ a:"He interned as a web developer at ApexPlanet, building responsive sites with HTML, CSS and JavaScript, and he has built Flask and FastAPI apps. He is currently learning React, Node.js and Bootstrap.",
+ s:"Built responsive, mobile-friendly websites … <mark>HTML, CSS, and JavaScript</mark>; Flask dashboard; FastAPI service."},
+{q:"How well does his RAG system perform?",
+ a:"Across 50 manually reviewed test queries it reached an 80% Hit Rate@5 and 84% answer accuracy, on 4,033 chunks from 52 PDF contracts.",
+ s:"Evaluated RAG performance across 50 test queries, achieving <mark>80% Hit Rate@5 and 84% answer accuracy</mark>."}
+];
+let qi=0,timer;
+function render(){
+  const box=document.getElementById("questions");box.innerHTML="";
+  questions.forEach((x,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="chip";b.textContent=x.q;
+    b.setAttribute("aria-pressed",i===qi);
+    b.addEventListener("click",()=>{qi=i;render();});
+    box.appendChild(b);
+  });
+  const ans=document.getElementById("answer"),text=questions[qi].a;
+  clearInterval(timer);
+  document.getElementById("source").innerHTML="<b>Retrieved passage:</b> "+questions[qi].s;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ans.textContent=text;return;}
+  let n=0;ans.textContent="";
+  timer=setInterval(()=>{n+=3;ans.textContent=text.slice(0,n);if(n>=text.length)clearInterval(timer);},18);
+}
+render();
+</script>
+</body>
+</html>
